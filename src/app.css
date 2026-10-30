@@ -13,6 +13,21 @@
 	--color-accent: #0b5fa5;
 	--color-accent-soft: #e3eef8;
 
+	/* 2048 tiles: one hue (the accent's), light to dark.
+	   Every number color passes 4.5:1 against its tile. */
+	--tile-2: #edf3f8;
+	--tile-4: #d4e4f2;
+	--tile-8: #b6d4ed;
+	--tile-16: #94c1e6;
+	--tile-32: #73aede;
+	--tile-64: #549ad4;
+	--tile-128: #1b76c0;
+	--tile-256: #1366aa;
+	--tile-512: #0c5692;
+	--tile-1024: #064579;
+	--tile-2048: #02355e;
+	--tile-max: #0c2031;
+
 	/* Type: one family chosen for on-screen readability */
 	--font-body: 'Atkinson Hyperlegible', Verdana, sans-serif;
 

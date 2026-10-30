@@ -5,6 +5,7 @@
 	const links = [
 		{ href: resolve('/'), label: 'Home' },
 		{ href: resolve('/game'), label: 'Crossword' },
+		{ href: resolve('/2048'), label: '2048' },
 		{ href: resolve('/about'), label: 'About' },
 		{ href: resolve('/contact'), label: 'Contact' }
 	];
