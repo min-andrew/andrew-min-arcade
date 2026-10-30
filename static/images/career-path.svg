@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 110">
+  <line x1="80" y1="35" x2="520" y2="35" stroke="#c9d0d9" stroke-width="4"/>
+  <circle cx="80" cy="35" r="14" fill="#ffffff" stroke="#4a5565" stroke-width="4"/>
+  <circle cx="300" cy="35" r="14" fill="#ffffff" stroke="#4a5565" stroke-width="4"/>
+  <circle cx="520" cy="35" r="14" fill="#0b5fa5"/>
+  <g font-family="Verdana, sans-serif" font-size="18" fill="#1c2430" text-anchor="middle">
+    <text x="80" y="85">Data</text>
+    <text x="300" y="85">Product</text>
+    <text x="520" y="85">Engineering</text>
+  </g>
+</svg>
