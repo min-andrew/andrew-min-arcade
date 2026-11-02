@@ -31,8 +31,18 @@ npm run dev
 
 ## Deploy
 
-In the repo on GitHub, open Settings, then Pages, and set the Source to
-GitHub Actions. Every push to `main` then builds and deploys the site.
+GitHub Actions is disabled on this repo, so the site is built locally and
+pushed to the `gh-pages` branch (needs Node 20.19+, 22.12+ or 24+):
+
+```sh
+npm run deploy
+```
+
+In the repo on GitHub, Settings > Pages > Source is set to deploy from the
+`gh-pages` branch, root folder.
+
+If Actions is enabled later, set the Source to GitHub Actions instead and
+`.github/workflows/deploy.yml` builds and deploys on every push to `main`.
 
 ## Credits
 

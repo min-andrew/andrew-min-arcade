@@ -7,12 +7,14 @@
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
+		"deploy": "BASE_PATH=/minandrew0711/arcade vite build && gh-pages -d build -t",
 		"prepare": "svelte-kit sync || echo ''"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^4.0.0",
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/vite-plugin-svelte": "^7.2.0",
+		"gh-pages": "^6.3.0",
 		"svelte": "^5.57.1",
 		"vite": "^8.3.0"
 	},
