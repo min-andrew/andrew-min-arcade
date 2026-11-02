@@ -1,13 +1,12 @@
 <script>
 	import CrosswordCell from './CrosswordCell.svelte';
 
-	let { cells, showAnswers = false } = $props();
+	let { cells } = $props();
 </script>
 
-<!-- The solved copy is decorative; the answer list next to it is the accessible version -->
-<div class="board" aria-hidden={showAnswers ? 'true' : undefined}>
+<div class="board">
 	{#each cells as cell (cell.id)}
-		<CrosswordCell {cell} showAnswer={showAnswers} />
+		<CrosswordCell {cell} />
 	{/each}
 </div>
 

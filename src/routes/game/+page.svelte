@@ -29,17 +29,14 @@
 	<h2 id="solution-heading">Solution</h2>
 	<details class="solution">
 		<summary>Reveal the solution</summary>
-		<div class="solution-content">
-			<CrosswordBoard {cells} showAnswers />
-			<ul class="answer-list">
-				{#each clues.across as clue (clue.number)}
-					<li>{clue.number} Across: {clue.answer}</li>
-				{/each}
-				{#each clues.down as clue (clue.number)}
-					<li>{clue.number} Down: {clue.answer}</li>
-				{/each}
-			</ul>
-		</div>
+		<ul class="answer-list">
+			{#each clues.across as clue (clue.number)}
+				<li>{clue.number} Across: {clue.answer}</li>
+			{/each}
+			{#each clues.down as clue (clue.number)}
+				<li>{clue.number} Down: {clue.answer}</li>
+			{/each}
+		</ul>
 	</details>
 </section>
 
@@ -80,15 +77,8 @@
 		border-bottom: 1px solid var(--color-line);
 	}
 
-	.solution-content {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-lg);
-		padding: var(--space-md);
-	}
-
 	.answer-list {
 		margin: 0;
-		padding-left: var(--space-md);
+		padding: var(--space-md) var(--space-lg);
 	}
 </style>

@@ -1,10 +1,10 @@
 <script>
 	import { page } from '$app/state';
-	import { resolve, asset } from '$app/paths';
+	import { resolve } from '$app/paths';
 
 	const links = [
 		{ href: resolve('/'), label: 'Home' },
-		{ href: resolve('/game'), label: 'Crossword' },
+		{ href: resolve('/game'), label: 'Puzzle' },
 		{ href: resolve('/2048'), label: '2048' },
 		{ href: resolve('/about'), label: 'About' },
 		{ href: resolve('/contact'), label: 'Contact' }
@@ -18,7 +18,6 @@
 <header class="site-header">
 	<div class="site-header-inner">
 		<a class="site-title" href={resolve('/')}>
-			<img src={asset('favicon.svg')} alt="" width="32" height="32" />
 			Andrew's Arcade
 		</a>
 		<nav aria-label="Main">
@@ -61,7 +60,6 @@
 	.site-title {
 		display: flex;
 		align-items: center;
-		gap: var(--space-sm);
 		min-height: var(--tap);
 		font-size: var(--text-lg);
 		font-weight: 700;
@@ -81,7 +79,6 @@
 		position: relative;
 		display: flex;
 		align-items: center;
-		justify-content: center;
 		min-height: var(--tap);
 		min-width: var(--tap);
 		padding: 0 var(--space-sm);
@@ -112,7 +109,7 @@
 	}
 
 	/* Small screens: stack the title above the links */
-	@media (max-width: 44rem) {
+	@media (max-width: 40rem) {
 		.site-header-inner {
 			flex-direction: column;
 			align-items: stretch;
@@ -126,16 +123,10 @@
 
 		.nav-list {
 			justify-content: space-between;
-			gap: 0;
 		}
 
 		.nav-link {
-			padding: 0 2px;
-		}
-
-		.nav-link[aria-current='page']::after {
-			right: 2px;
-			left: 2px;
+			padding: 0 var(--space-xs);
 		}
 	}
 </style>

@@ -11,10 +11,10 @@
 <section class="hero">
 	<h1>Puzzles and games, built by hand.</h1>
 	<p class="hero-text">
-		This is my arcade: a small collection of browser games written from scratch. Try the mini
-		crossword or a round of 2048.
+		This is my arcade: a small collection of browser games written from scratch. It starts with
+		a mini crossword and 2048.
 	</p>
-	<a class="button" href={resolve('/2048')}>Play 2048</a>
+	<a class="button" href={resolve('/game')}>Play the mini crossword</a>
 </section>
 
 <section aria-labelledby="lineup-heading">
@@ -23,12 +23,12 @@
 		<GameCard
 			title="Mini crossword"
 			description="A 5×5 grid with six clues."
-			href={resolve('/game')}
+			live
 		/>
 		<GameCard
 			title="2048"
 			description="Slide and merge tiles to reach 2048."
-			href={resolve('/2048')}
+			live
 		/>
 		<GameCard title="Battleship" description="Find and sink your opponent's fleet." />
 		<GameCard title="Liar's Dice" description="Bluff your way through a table of three or more." />

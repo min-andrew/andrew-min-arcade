@@ -1,19 +1,21 @@
 <script>
-	// One square. `showAnswer` renders the letter instead of an input.
-	let { cell, showAnswer = false } = $props();
+	let { cell } = $props();
 </script>
 
 {#if !cell.open}
 	<div class="cell cell-block"></div>
-{:else if showAnswer}
-	<div class="cell cell-answer">{cell.letter}</div>
 {:else}
 	<label class="cell">
 		{#if cell.number}
 			<span class="cell-number" aria-hidden="true">{cell.number}</span>
 		{/if}
-		<span class="visually-hidden">{cell.label}</span>
-		<input type="text" maxlength="1" autocomplete="off" spellcheck="false" />
+		<input
+			type="text"
+			maxlength="1"
+			aria-label={cell.label}
+			autocomplete="off"
+			spellcheck="false"
+		/>
 	</label>
 {/if}
 
@@ -27,13 +29,6 @@
 
 	.cell-block {
 		background-color: var(--color-ink);
-	}
-
-	.cell-answer {
-		display: grid;
-		place-items: center;
-		font-size: var(--text-xl);
-		font-weight: 700;
 	}
 
 	.cell-number {

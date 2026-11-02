@@ -14,7 +14,7 @@
 </p>
 
 <ul class="contact-list">
-	<ContactLink href="mailto:andrew@example.com" label="Email" detail="andrew@example.com">
+	<ContactLink href="mailto:min.an@northeastern.edu" label="Email" detail="min.an@northeastern.edu">
 		{#snippet icon()}
 			<rect x="3" y="5" width="18" height="14" rx="2" />
 			<polyline points="3,7 12,13 21,7" />
@@ -28,7 +28,7 @@
 			<path d="M6 7v10M18 11c0 4-6 3-12 6" />
 		{/snippet}
 	</ContactLink>
-	<ContactLink href="https://www.linkedin.com/in/your-handle" label="LinkedIn" detail="your-handle">
+	<ContactLink href="https://www.linkedin.com/in/andrew-min-8a957ba7/" label="LinkedIn" detail="andrew-min">
 		{#snippet icon()}
 			<rect x="3" y="3" width="18" height="18" rx="3" />
 			<path d="M8 11v6M8 7.5v.5M12 17v-6M12 13.5c0-1.5 1-2.5 2.5-2.5S17 12 17 13.5V17" />

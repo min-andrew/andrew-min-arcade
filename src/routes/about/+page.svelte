@@ -30,7 +30,7 @@
 	<article class="entry">
 		<h3>Software Engineer, Alation</h3>
 		<p class="entry-meta">Joined through Alation's acquisition of Numbers Station AI</p>
-		<p>Builds features in a React and TypeScript frontend and handles release engineering.</p>
+		<p>Builds features in a React and TypeScript frontend and handles release engineering for the team.</p>
 	</article>
 
 	<article class="entry">
