@@ -1,5 +1,4 @@
-import process from 'node:process';
-import adapter from '@sveltejs/adapter-static';
+import adapter from '@sveltejs/adapter-node';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
@@ -11,11 +10,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter({ fallback: '404.html' }),
-			paths: {
-				// Empty in development; the deploy workflow sets BASE_PATH to /repo-name
-				base: process.argv.includes('dev') ? '' : process.env.BASE_PATH
-			}
+			adapter: adapter()
 		})
 	]
 });
