@@ -13,6 +13,9 @@
 	--color-accent: #0b5fa5;
 	--color-accent-soft: #e3eef8;
 
+	/* Errors */
+	--color-danger: #b42318;
+
 	/* 2048 tiles: one hue (the accent's), light to dark.
 	   Every number color passes 4.5:1 against its tile. */
 	--tile-2: #edf3f8;

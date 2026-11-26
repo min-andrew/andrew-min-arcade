@@ -2,6 +2,8 @@
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 
+	let { user } = $props();
+
 	const links = [
 		{ href: resolve('/'), label: 'Home' },
 		{ href: resolve('/game'), label: 'Puzzle' },
@@ -35,6 +37,17 @@
 				{/each}
 			</ul>
 		</nav>
+		<div class="account">
+			{#if user}
+				<span class="account-name"><span class="visually-hidden">Logged in as</span> {user.name}</span>
+				<form method="POST" action={resolve('/logout')}>
+					<button class="account-link">Log out</button>
+				</form>
+			{:else}
+				<a class="account-link" href={resolve('/login')}>Log in</a>
+				<a class="account-link" href={resolve('/register')}>Register</a>
+			{/if}
+		</div>
 	</div>
 </header>
 
@@ -108,6 +121,34 @@
 		background-color: var(--color-accent);
 	}
 
+	.account {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+
+	.account-name {
+		font-weight: 700;
+	}
+
+	.account form {
+		margin: 0;
+	}
+
+	.account-link {
+		display: flex;
+		align-items: center;
+		min-height: var(--tap);
+		padding: 0 var(--space-sm);
+		border: 0;
+		border-radius: var(--radius);
+		background: none;
+		font: inherit;
+		color: var(--color-accent);
+		text-decoration: none;
+		cursor: pointer;
+	}
+
 	/* Small screens: stack the title above the links */
 	@media (max-width: 40rem) {
 		.site-header-inner {
@@ -127,6 +168,10 @@
 
 		.nav-link {
 			padding: 0 var(--space-xs);
+		}
+
+		.account {
+			justify-content: center;
 		}
 	}
 </style>
