@@ -1,8 +1,11 @@
 # Andrew's Arcade
 
-A SvelteKit app holding my browser games: a mini crossword and 2048.
-The 2048 rules live in a separate package,
+A SvelteKit app holding my browser games: a mini crossword, 2048, and
+Battleship. The 2048 and Battleship rules live in a separate package,
 [@min-andrew/arcade-core](https://www.npmjs.com/package/@min-andrew/arcade-core).
+Accounts and Battleship games are stored by the
+[arcade API](https://github.com/min-andrew/andrew-min-arcade-api), which only
+this app's server talks to.
 
 ## Run it
 
@@ -11,6 +14,9 @@ npm install
 npm run dev
 ```
 
+Battleship and accounts need the API running too, at `http://localhost:3000`
+by default.
+
 ## Routes
 
 | Route | Page |
@@ -18,34 +24,35 @@ npm run dev
 | `/` | Landing page |
 | `/game` | Mini crossword |
 | `/2048` | 2048 |
+| `/games/battleship` | Battleship: your games and open games |
+| `/games/battleship/[id]` | One Battleship game |
+| `/login` | Log in |
+| `/register` | Create an account |
 | `/about` | Experience and education |
 | `/contact` | Contact links |
 
 ## Where things live
 
 - `src/app.css`: design tokens (colors, type scale, spacing, tile colors) and base styles
-- `src/lib/components/`: site header, footer, game card, contact link
+- `src/lib/components/`: site header, footer, game card, contact link, login and register form
 - `src/lib/crossword/`: puzzle data and the board, cell, and clue components
 - `src/lib/game2048/`: `game.svelte.js` (shared game state) and the board, tile, score, and arrow-pad components
-- `.github/workflows/deploy.yml`: builds and deploys to GitHub Pages on every push to `main`
+- `src/lib/battleship/`: the board, cell icons, and game list
+- `src/lib/server/api.js`: calls the API from the server
+- `src/hooks.server.js`: sends the session cookie to the API and loads the logged-in user
 
 ## Deploy
 
-GitHub Actions is disabled on this repo, so the site is built locally and
-pushed to the `gh-pages` branch (needs Node 20.19+, 22.12+ or 24+):
+The app runs on Render as a Node web service (needs Node 22.17+):
 
-```sh
-npm run deploy
-```
+- Build command: `npm install && npm run build`
+- Start command: `node build`
+- Environment: `API_URL` (the API's address), `ORIGIN` (this site's own
+  address), and `NODE_VERSION=24`
 
-In the repo on GitHub, Settings > Pages > Source is set to deploy from the
-`gh-pages` branch, root folder.
-
-If Actions is enabled later, set the Source to GitHub Actions instead and
-`.github/workflows/deploy.yml` builds and deploys on every push to `main`.
+Every push to `main` redeploys it.
 
 ## Credits
 
 - Font: Atkinson Hyperlegible, from Google Fonts
 - Crossword: original puzzle
-- Deploy workflow: from the SvelteKit adapter-static docs
