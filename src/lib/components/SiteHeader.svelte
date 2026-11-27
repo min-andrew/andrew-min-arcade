@@ -8,6 +8,7 @@
 		{ href: resolve('/'), label: 'Home' },
 		{ href: resolve('/game'), label: 'Puzzle' },
 		{ href: resolve('/2048'), label: '2048' },
+		{ href: resolve('/games/battleship'), label: 'Battleship' },
 		{ href: resolve('/about'), label: 'About' },
 		{ href: resolve('/contact'), label: 'Contact' }
 	];
@@ -163,7 +164,8 @@
 		}
 
 		.nav-list {
-			justify-content: space-between;
+			flex-wrap: wrap;
+			justify-content: center;
 		}
 
 		.nav-link {

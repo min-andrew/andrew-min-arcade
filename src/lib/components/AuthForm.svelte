@@ -50,10 +50,4 @@
 		border-radius: var(--radius);
 		font: inherit;
 	}
-
-	.form-error {
-		padding: var(--space-sm) var(--space-md);
-		border-left: 4px solid var(--color-danger);
-		color: var(--color-danger);
-	}
 </style>

@@ -20,6 +20,6 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@min-andrew/arcade-core": "^1.1.0"
+		"@min-andrew/arcade-core": "^1.2.0"
 	}
 }

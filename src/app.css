@@ -13,7 +13,7 @@
 	--color-accent: #0b5fa5;
 	--color-accent-soft: #e3eef8;
 
-	/* Errors */
+	/* Errors and Battleship hits */
 	--color-danger: #b42318;
 
 	/* 2048 tiles: one hue (the accent's), light to dark.
@@ -119,6 +119,13 @@ button {
 
 .prose {
 	max-width: var(--measure);
+}
+
+/* An error from the server, shown above a form */
+.form-error {
+	padding: var(--space-sm) var(--space-md);
+	border-left: 4px solid var(--color-danger);
+	color: var(--color-danger);
 }
 
 /* A primary action: links and buttons share this look */
