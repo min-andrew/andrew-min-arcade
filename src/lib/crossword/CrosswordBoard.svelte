@@ -1,7 +1,9 @@
-<script>
+<script lang="ts">
 	import CrosswordCell from './CrosswordCell.svelte';
 
-	let { cells } = $props();
+	import type { CrosswordCell as Cell } from './puzzle.ts';
+
+	let { cells }: { cells: Cell[] } = $props();
 </script>
 
 <div class="board">

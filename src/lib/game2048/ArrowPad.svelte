@@ -1,8 +1,10 @@
-<script>
+<script lang="ts">
 	// On-screen arrows for touch screens. Sends the direction up to the parent.
-	let { onmove } = $props();
+	import type { Direction } from '@min-andrew/arcade-core';
 
-	const buttons = [
+	let { onmove }: { onmove: (direction: Direction) => void } = $props();
+
+	const buttons: { direction: Direction; label: string; symbol: string }[] = [
 		{ direction: 'up', label: 'Move up', symbol: '↑' },
 		{ direction: 'left', label: 'Move left', symbol: '←' },
 		{ direction: 'down', label: 'Move down', symbol: '↓' },

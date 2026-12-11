@@ -1,8 +1,18 @@
-<script>
+<script lang="ts">
 	import { fade } from 'svelte/transition';
 	import Tile from './Tile.svelte';
 
-	let { board, showWin, isOver, onnewgame, onkeepplaying } = $props();
+	import type { Board2048 } from '@min-andrew/arcade-core';
+
+	interface Props {
+		board: Board2048;
+		showWin: boolean;
+		isOver: boolean;
+		onnewgame: () => void;
+		onkeepplaying: () => void;
+	}
+
+	let { board, showWin, isOver, onnewgame, onkeepplaying }: Props = $props();
 
 	const size = $derived(board.length);
 

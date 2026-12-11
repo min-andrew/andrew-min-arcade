@@ -1,6 +1,12 @@
-<script>
+<script lang="ts">
 	// A game in the home page lineup. Set `live` once the game is playable.
-	let { title, description, live = false } = $props();
+	interface Props {
+		title: string;
+		description: string;
+		live?: boolean;
+	}
+
+	let { title, description, live = false }: Props = $props();
 </script>
 
 <li class="game-card" class:game-card-live={live}>

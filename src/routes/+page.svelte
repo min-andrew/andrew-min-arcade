@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import { resolve } from '$app/paths';
 	import GameCard from '#lib/components/GameCard.svelte';
 </script>

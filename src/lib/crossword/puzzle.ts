@@ -1,7 +1,21 @@
 // The mini crossword. '#' is a blocked square.
 const rows = ['PASTA', 'L#T#B', 'AMINO', 'N#N#V', 'EAGLE'];
 
-export const clues = {
+export interface Clue {
+	number: number;
+	text: string;
+	answer: string;
+}
+
+export interface CrosswordCell {
+	id: string;
+	open: boolean;
+	letter: string;
+	number: number | null;
+	label: string;
+}
+
+export const clues: { across: Clue[]; down: Clue[] } = {
 	across: [
 		{ number: 1, text: 'Spaghetti or penne, broadly', answer: 'PASTA' },
 		{ number: 4, text: '___ acid, a building block of protein', answer: 'AMINO' },
@@ -14,16 +28,16 @@ export const clues = {
 	]
 };
 
-const isOpen = (r, c) => rows[r]?.[c] !== undefined && rows[r][c] !== '#';
+const isOpen = (r: number, c: number): boolean => rows[r]?.[c] !== undefined && rows[r]?.[c] !== '#';
 
 /**
  * Builds the grid once: each cell knows its letter, clue number (if any),
  * and the screen-reader label naming its row, column and words.
  */
-function buildCells() {
-	const cells = [];
-	const acrossOf = {};
-	const downOf = {};
+function buildCells(): CrosswordCell[] {
+	const cells: CrosswordCell[] = [];
+	const acrossOf: Record<string, number | null | undefined> = {};
+	const downOf: Record<string, number | null | undefined> = {};
 	let next = 1;
 
 	rows.forEach((row, r) => {

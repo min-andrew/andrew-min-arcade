@@ -1,7 +1,11 @@
-<script>
+<script lang="ts" module>
+	export type CellKind = 'water' | 'ship' | 'hit' | 'miss' | 'sunk';
+</script>
+
+<script lang="ts">
 	// Each state has its own shape, so they can be told apart without color:
 	// ship = solid block, hit = X, sunk = block with an X, miss = dot.
-	let { kind } = $props();
+	let { kind }: { kind: CellKind } = $props();
 </script>
 
 {#if kind !== 'water'}

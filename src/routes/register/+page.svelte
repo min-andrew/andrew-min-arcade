@@ -1,7 +1,9 @@
-<script>
+<script lang="ts">
 	import AuthForm from '#lib/components/AuthForm.svelte';
 
-	let { form } = $props();
+	import type { PageProps } from './$types';
+
+	let { form }: PageProps = $props();
 </script>
 
 <svelte:head>

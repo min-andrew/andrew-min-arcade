@@ -1,9 +1,11 @@
-<script>
+<script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
 	import GameList from '#lib/battleship/GameList.svelte';
 
-	let { data, form } = $props();
+	import type { PageProps } from './$types';
+
+	let { data, form }: PageProps = $props();
 
 	let creating = $state(false);
 </script>

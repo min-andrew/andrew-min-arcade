@@ -1,7 +1,7 @@
-<script>
+<script lang="ts">
 	import { scale } from 'svelte/transition';
 
-	let { value, row, col } = $props();
+	let { value, row, col }: { value: number; row: number; col: number } = $props();
 </script>
 
 <!-- New and merged tiles pop in; unchanged tiles keep their element -->

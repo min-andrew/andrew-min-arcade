@@ -1,5 +1,5 @@
-<script>
-	let { score, bestScore, onnewgame } = $props();
+<script lang="ts">
+	let { score, bestScore, onnewgame }: { score: number; bestScore: number; onnewgame: () => void } = $props();
 </script>
 
 <div class="score-panel">

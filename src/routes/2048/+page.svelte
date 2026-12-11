@@ -1,17 +1,18 @@
-<script>
-	import { game } from '#lib/game2048/game.svelte.js';
+<script lang="ts">
+	import type { Direction } from '@min-andrew/arcade-core';
+	import { game } from '#lib/game2048/game.svelte.ts';
 	import Board from '#lib/game2048/Board.svelte';
 	import ScorePanel from '#lib/game2048/ScorePanel.svelte';
 	import ArrowPad from '#lib/game2048/ArrowPad.svelte';
 
-	const keyToDirection = {
+	const keyToDirection: Record<string, Direction> = {
 		ArrowUp: 'up',
 		ArrowDown: 'down',
 		ArrowLeft: 'left',
 		ArrowRight: 'right'
 	};
 
-	function handleKeydown(event) {
+	function handleKeydown(event: KeyboardEvent): void {
 		const direction = keyToDirection[event.key];
 		if (!direction || event.altKey || event.ctrlKey || event.metaKey) return;
 		event.preventDefault(); // stop the arrow keys from scrolling the page

@@ -1,17 +1,24 @@
-<script>
+<script lang="ts">
 	import { enhance } from '$app/forms';
-	import { BOARD_SIZE, isValidShot } from '@min-andrew/arcade-core';
+	import { BOARD_SIZE, isValidShot, type BattleshipBoard, type Cell } from '@min-andrew/arcade-core';
 	import CellIcon from './CellIcon.svelte';
-	import { coordinate } from './labels.js';
+	import { coordinate } from './labels.ts';
+	import type { CellKind } from './CellIcon.svelte';
 
-	let { board, title, canFire = false } = $props();
+	interface Props {
+		board: BattleshipBoard;
+		title: string;
+		canFire?: boolean;
+	}
+
+	let { board, title, canFire = false }: Props = $props();
 
 	let firing = $state(false);
 
 	const sunk = $derived(new Set(board.ships.filter((ship) => ship.sunk).map((ship) => ship.name)));
 
-	const kindOf = (cell) =>
-		sunk.has(cell.ship) ? 'sunk' : cell.shot ? cell.shot : cell.ship ? 'ship' : 'water';
+	const kindOf = (cell: Cell): CellKind =>
+		cell.ship && sunk.has(cell.ship) ? 'sunk' : cell.shot ? cell.shot : cell.ship ? 'ship' : 'water';
 
 	const cells = $derived(
 		board.cells.map((cell, index) => {

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import ContactLink from '#lib/components/ContactLink.svelte';
 </script>
 

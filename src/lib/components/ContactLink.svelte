@@ -1,6 +1,15 @@
-<script>
+<script lang="ts">
 	// One way to reach me. `icon` is a snippet holding the SVG paths.
-	let { href, label, detail, icon } = $props();
+	import type { Snippet } from 'svelte';
+
+	interface Props {
+		href: string;
+		label: string;
+		detail: string;
+		icon: Snippet;
+	}
+
+	let { href, label, detail, icon }: Props = $props();
 </script>
 
 <li>

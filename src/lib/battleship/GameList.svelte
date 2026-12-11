@@ -1,14 +1,22 @@
-<script>
+<script lang="ts">
 	import { enhance } from '$app/forms';
 	import { resolve } from '$app/paths';
-	import { playerName } from './labels.js';
+	import type { BattleshipSummary, User } from '@min-andrew/arcade-core';
+	import { playerName } from './labels.ts';
 
-	let { games, user, empty, joinable = false } = $props();
+	interface Props {
+		games: BattleshipSummary[];
+		user: User | null;
+		empty: string;
+		joinable?: boolean;
+	}
+
+	let { games, user, empty, joinable = false }: Props = $props();
 
 	let joining = $state(false);
 
-	function statusText(game) {
-		const player = (id) => game.players.find((p) => p.id === id);
+	function statusText(game: BattleshipSummary): string {
+		const player = (id: string | null) => game.players.find((p) => p.id === id);
 		return game.status === 'waiting'
 			? 'Waiting for a second player'
 			: game.status === 'finished'

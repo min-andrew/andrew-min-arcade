@@ -1,10 +1,12 @@
-<script>
+<script lang="ts">
 	import '../app.css';
 	import { navigating } from '$app/state';
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 
-	let { data, children } = $props();
+	import type { LayoutProps } from './$types';
+
+	let { data, children }: LayoutProps = $props();
 </script>
 
 <SiteHeader user={data.user} />

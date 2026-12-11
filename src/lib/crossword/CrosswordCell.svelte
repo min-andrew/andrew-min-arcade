@@ -1,5 +1,7 @@
-<script>
-	let { cell } = $props();
+<script lang="ts">
+	import type { CrosswordCell } from './puzzle.ts';
+
+	let { cell }: { cell: CrosswordCell } = $props();
 </script>
 
 {#if !cell.open}

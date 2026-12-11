@@ -1,8 +1,10 @@
-<script>
+<script lang="ts">
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 
-	let { user } = $props();
+	import type { User } from '@min-andrew/arcade-core';
+
+	let { user }: { user: User | null } = $props();
 
 	const links = [
 		{ href: resolve('/'), label: 'Home' },
@@ -14,7 +16,7 @@
 	];
 
 	// Ignore a trailing slash so /about and /about/ both match
-	const trim = (path) => (path.length > 1 ? path.replace(/\/$/, '') : path);
+	const trim = (path: string): string => (path.length > 1 ? path.replace(/\/$/, '') : path);
 	const currentPath = $derived(trim(page.url.pathname));
 </script>
 

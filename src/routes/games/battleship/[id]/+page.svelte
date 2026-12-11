@@ -1,23 +1,24 @@
-<script>
+<script lang="ts">
 	import { isGameComplete } from '@min-andrew/arcade-core';
 	import BattleBoard from '#lib/battleship/BattleBoard.svelte';
-	import { coordinate, playerName } from '#lib/battleship/labels.js';
+	import { coordinate, playerName } from '#lib/battleship/labels.ts';
+	import type { PageProps } from './$types';
 
-	let { data, form } = $props();
+	let { data, form }: PageProps = $props();
 
 	const game = $derived(data.game);
 	// For a player, the API sends the players as [you, opponent]
 	const [first, second] = $derived(game.players);
 	const isPlayer = $derived(data.user?.id === first.id);
 	const myTurn = $derived(isPlayer && game.status === 'active' && game.turn === first.id);
-	const playerWithId = (id) => game.players.find((player) => player.id === id);
+	const playerWithId = (id: string | null) => game.players.find((player) => player.id === id);
 
 	const status = $derived(
 		game.status === 'waiting'
 			? 'Waiting for a second player to join.'
 			: game.status === 'finished'
 				? isPlayer
-					? isGameComplete(first.board)
+					? first.board && isGameComplete(first.board)
 						? 'You lost. Your whole fleet was sunk.'
 						: 'You won! Every enemy ship is sunk.'
 					: `${playerName(playerWithId(game.winner))} won this game.`
@@ -50,10 +51,10 @@
 	{#if isPlayer && second.board}
 		<BattleBoard board={second.board} title="Enemy waters" canFire={myTurn} />
 	{/if}
-	{#if isPlayer || game.status === 'finished'}
+	{#if (isPlayer || game.status === 'finished') && first.board}
 		<BattleBoard board={first.board} title={isPlayer ? 'Your fleet' : `${playerName(first)}'s fleet`} />
 	{/if}
-	{#if !isPlayer && game.status === 'finished'}
+	{#if !isPlayer && game.status === 'finished' && second.board}
 		<BattleBoard board={second.board} title="{playerName(second)}'s fleet" />
 	{/if}
 </div>

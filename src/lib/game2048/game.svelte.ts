@@ -1,4 +1,4 @@
-import { createBoard, moveWithPoints, spawn, canMove, hasMoves } from '@min-andrew/arcade-core';
+import { createBoard, moveWithPoints, spawn, canMove, hasMoves, type Direction } from '@min-andrew/arcade-core';
 
 const WINNING_TILE = 2048;
 
@@ -29,7 +29,7 @@ class Game {
 				: `Score ${this.score}`
 	);
 
-	move(direction) {
+	move(direction: Direction): void {
 		if (this.isOver || this.showWin) return;
 		// A move that changes nothing is not a move: no score, no new tile
 		if (!canMove(this.board, direction)) return;
@@ -40,11 +40,11 @@ class Game {
 		this.bestScore = Math.max(this.bestScore, this.score);
 	}
 
-	continuePlaying() {
+	continuePlaying(): void {
 		this.keepPlaying = true;
 	}
 
-	newGame() {
+	newGame(): void {
 		this.board = startingBoard();
 		this.score = 0;
 		this.keepPlaying = false;

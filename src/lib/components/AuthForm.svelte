@@ -1,7 +1,13 @@
-<script>
+<script lang="ts">
 	import { enhance } from '$app/forms';
 
-	let { form, submitLabel, pendingLabel } = $props();
+	interface Props {
+		form: { error?: string } | null;
+		submitLabel: string;
+		pendingLabel: string;
+	}
+
+	let { form, submitLabel, pendingLabel }: Props = $props();
 
 	let submitting = $state(false);
 </script>

@@ -1,5 +1,7 @@
-<script>
-	let { heading, clues } = $props();
+<script lang="ts">
+	import type { Clue } from './puzzle.ts';
+
+	let { heading, clues }: { heading: string; clues: Clue[] } = $props();
 </script>
 
 <h3>{heading}</h3>

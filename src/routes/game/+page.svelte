@@ -1,5 +1,5 @@
-<script>
-	import { cells, clues } from '#lib/crossword/puzzle.js';
+<script lang="ts">
+	import { cells, clues } from '#lib/crossword/puzzle.ts';
 	import CrosswordBoard from '#lib/crossword/CrosswordBoard.svelte';
 	import ClueList from '#lib/crossword/ClueList.svelte';
 </script>
