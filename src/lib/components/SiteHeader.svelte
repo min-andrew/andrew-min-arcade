@@ -11,6 +11,7 @@
 		{ href: resolve('/game'), label: 'Puzzle' },
 		{ href: resolve('/2048'), label: '2048' },
 		{ href: resolve('/games/battleship'), label: 'Battleship' },
+		{ href: resolve('/games/liars-dice'), label: "Liar's Dice" },
 		{ href: resolve('/about'), label: 'About' },
 		{ href: resolve('/contact'), label: 'Contact' }
 	];
@@ -68,7 +69,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-md);
-		max-width: var(--page-width);
+		max-width: 72rem;
 		margin: 0 auto;
 		padding: var(--space-sm) var(--space-md);
 	}
@@ -79,6 +80,7 @@
 		min-height: var(--tap);
 		font-size: var(--text-lg);
 		font-weight: 700;
+		white-space: nowrap;
 		color: var(--color-ink);
 		text-decoration: none;
 	}
@@ -99,6 +101,7 @@
 		min-width: var(--tap);
 		padding: 0 var(--space-sm);
 		border-radius: var(--radius);
+		white-space: nowrap;
 		color: var(--color-ink);
 		text-decoration: none;
 		transition: background-color 150ms ease;
@@ -132,6 +135,7 @@
 
 	.account-name {
 		font-weight: 700;
+		overflow-wrap: anywhere;
 	}
 
 	.account form {
@@ -147,13 +151,18 @@
 		border-radius: var(--radius);
 		background: none;
 		font: inherit;
+		white-space: nowrap;
 		color: var(--color-accent);
 		text-decoration: none;
 		cursor: pointer;
 	}
 
 	/* Small screens: stack the title above the links */
-	@media (max-width: 40rem) {
+	@media (max-width: 70rem) {
+		.site-header {
+			position: static;
+		}
+
 		.site-header-inner {
 			flex-direction: column;
 			align-items: stretch;

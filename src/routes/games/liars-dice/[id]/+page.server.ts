@@ -1,6 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { RoomResponse } from '@min-andrew/arcade-core';
-import { api } from '#lib/server/api.ts';
+import { api, API_URL } from '#lib/server/api.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async ({ fetch, params, locals }) => {
@@ -10,7 +10,7 @@ export const load: PageServerLoad = async ({ fetch, params, locals }) => {
 	const { room } = result.data;
 	const isMember = room.members.some((member) => member.id === locals.user?.id);
 	if (!isMember && room.status !== 'waiting') error(409, 'This game has already started');
-	return { room, isMember };
+	return { room, isMember, socketUrl: `${API_URL.replace(/^http/, 'ws')}/ws` };
 };
 
 export const actions: Actions = {

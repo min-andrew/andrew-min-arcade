@@ -12,7 +12,7 @@
 	<h1>Puzzles and games, built by hand.</h1>
 	<p class="hero-text">
 		This is my arcade: a small collection of browser games written from scratch. It starts with
-		a mini crossword, 2048, and Battleship.
+		a mini crossword, 2048, Battleship, and live Liar's Dice.
 	</p>
 	<a class="button" href={resolve('/game')}>Play the mini crossword</a>
 </section>
@@ -31,7 +31,7 @@
 			live
 		/>
 		<GameCard title="Battleship" description="Find and sink your opponent's fleet." live />
-		<GameCard title="Liar's Dice" description="Bluff your way through a table of three or more." />
+		<GameCard title="Liar's Dice" description="Bluff your way through a table of three or more." live />
 	</ul>
 </section>
 
